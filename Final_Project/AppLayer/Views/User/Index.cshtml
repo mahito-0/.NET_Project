@@ -1,0 +1,49 @@
+@model IEnumerable<BLL.DTOs.UserDTO>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="container mt-4">
+    <h2>Welcome to your Dashboard, @ViewBag.Username!</h2>
+    
+    @if (ViewBag.LastLoginTime != null)
+    {
+        <p class="text-muted">Your last login time was: @ViewBag.LastLoginTime (Loaded from Cookie)</p>
+    }
+
+    <div class="mt-4 mb-4">
+        <a asp-action="Logout" class="btn btn-danger">Logout (Clear Session & Cookie)</a>
+    </div>
+
+    <h3>Registered Users</h3>
+    <table class="table table-bordered table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.Id</td>
+                        <td>@user.UserName</td>
+                        <td>@user.Email</td>
+                        <td>@user.PhoneNumber</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center">No users found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

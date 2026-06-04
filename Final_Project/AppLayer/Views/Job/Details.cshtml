@@ -1,0 +1,54 @@
+@model BLL.DTOs.JobDTO
+@{
+    ViewData["Title"] = "Job Details";
+}
+
+<div class="container">
+    <h2>Job Details</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header bg-body-tertiary">
+                    <h3 class="card-title">@Model.Title</h3>
+                </div>
+                <div class="card-body">
+                    <p><b>Posted by:</b> @ViewBag.ClientName</p>
+                    <p><b>Posted on:</b> @Model.CreatedAt.ToString("D")</p>
+                    <p><b>Budget:</b> $@Model.Budget</p>
+                    <hr />
+                    <h5>Description</h5>
+                    <p style="white-space: pre-wrap;">@Model.Description</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Job Actions</div>
+                <div class="card-body">
+                    <p><b>Status:</b> 
+                        @if (Model.Status == 0) { <span class="badge bg-success">Open</span> }
+                        else if (Model.Status == 1) { <span class="badge bg-warning text-dark">In Progress</span> }
+                        else if (Model.Status == 2) { <span class="badge bg-secondary">Completed</span> }
+                        else { <span class="badge bg-dark">Unknown</span> }
+                    </p>
+                    <p><b>Deadline:</b> @Model.Deadline.ToString("d")</p>
+                    
+                    <div class="d-grid gap-2 mt-3">
+                        @if (ViewBag.UserRole != null && ViewBag.UserRole.Equals("Worker", StringComparison.OrdinalIgnoreCase))
+                        {
+                            <a asp-action="Apply" asp-route-id="@Model.Id" class="btn btn-primary">Apply Now</a>
+                        }
+                        else if (ViewBag.UserRole == null)
+                        {
+                            <a asp-controller="User" asp-action="Login" class="btn btn-primary">Login to Apply</a>
+                        }
+
+                        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

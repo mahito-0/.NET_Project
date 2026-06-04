@@ -1,0 +1,54 @@
+@model BLL.DTOs.PaymentDTO
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h3 class="card-title mb-0">Secure Checkout</h3>
+                </div>
+                <div class="card-body">
+                    <h4>Pay Worker for: @ViewBag.JobTitle</h4>
+                    <p class="text-muted">Review the payment details below to complete the job and release funds to the worker.</p>
+                    <hr />
+
+                    <form asp-action="Checkout" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="JobId" />
+                        <input type="hidden" asp-for="ApplicationId" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Payment Amount (USD)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input asp-for="Amount" class="form-control form-control-lg text-end" readonly />
+                            </div>
+                            <span asp-validation-for="Amount" class="text-danger"></span>
+                            <small class="form-text text-muted">The amount is fixed to the agreed budget.</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Payment Method</label>
+                            <select class="form-select" disabled>
+                                <option>System Wallet Escrow</option>
+                            </select>
+                            <p class="mt-2 small text-success"><i class="bi bi-shield-check"></i> Your payment is secure and will be instantly transferred to the worker's wallet.</p>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">Confirm Payment</button>
+                            <a asp-controller="Job" asp-action="Details" asp-route-id="@Model.JobId" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

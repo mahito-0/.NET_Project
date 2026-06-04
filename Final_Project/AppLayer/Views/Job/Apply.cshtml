@@ -1,0 +1,72 @@
+@model BLL.DTOs.ApplicationDTO
+@{
+    ViewData["Title"] = "Apply for Job";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-lg overflow-hidden" style="border-radius: 15px;">
+                <div class="card-header bg-primary text-white py-4 text-center" style="background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);">
+                    <h3 class="mb-0 fw-bold">Apply for Job</h3>
+                    <p class="mb-0 opacity-75">Submit your bid for: <strong>@ViewBag.JobTitle</strong></p>
+                </div>
+                <div class="card-body p-5">
+                    <form asp-action="Apply" method="post">
+                        <input type="hidden" asp-for="JobId" />
+                        <input type="hidden" asp-for="WorkerId" />
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4" role="alert"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="BidAmount" class="form-label fw-semibold text-muted">Your Bid Amount ($)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-body-tertiary border-end-0"><i class="bi bi-currency-dollar text-primary"></i></span>
+                                <input asp-for="BidAmount" class="form-control form-control-lg border-start-0 bg-body-tertiary" placeholder="0.00" type="number" step="0.01" required />
+                            </div>
+                            <span asp-validation-for="BidAmount" class="text-danger small mt-1 d-block"></span>
+                            <div class="form-text mt-2">Enter the amount you'd like to be paid for this job.</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="CoverLetter" class="form-label fw-semibold text-muted">Cover Letter / Proposal</label>
+                            <textarea asp-for="CoverLetter" class="form-control border-0 bg-body-tertiary" rows="6" placeholder="Describe why you are the best fit for this job..." style="border-radius: 10px;"></textarea>
+                            <span asp-validation-for="CoverLetter" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="d-grid gap-3 pt-3">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold shadow-sm py-3" style="border-radius: 10px;">Submit Application</button>
+                            <a asp-action="Details" asp-route-id="@Model.JobId" class="btn btn-link text-muted">Cancel and go back</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <p class="text-muted small">Your profile information will be shared with the client along with this proposal.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <style>
+        .form-control:focus {
+            box-shadow: none;
+            background-color: #fff !important;
+            border-color: #0d6efd;
+        }
+        .input-group-text {
+            border-radius: 10px 0 0 10px;
+        }
+        .form-control {
+            border-radius: 0 10px 10px 0;
+        }
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+}

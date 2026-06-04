@@ -1,0 +1,53 @@
+@model IEnumerable<BLL.DTOs.JobDTO>
+@{
+    ViewData["Title"] = "Jobs";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3 mt-3">
+        <h2>Available Jobs</h2>
+        <a asp-action="Create" class="btn btn-success">Post a New Job</a>
+    </div>
+    
+    <form asp-action="Index" method="get" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Search jobs by title or description..." />
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+        </div>
+    </form>
+    <hr />
+
+    <div class="row" id="jobContainer">
+        @if (!Model.Any())
+        {
+            <div class="col-12"><p class="text-muted">No jobs found.</p></div>
+        }
+        else
+        {
+            foreach (var job in Model)
+            {
+                var description = string.IsNullOrEmpty(job.Description) ? "No description available." : (job.Description.Length > 100 ? job.Description.Substring(0, 100) + "..." : job.Description);
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">@(string.IsNullOrEmpty(job.Title) ? "Untitled" : job.Title)</h5>
+                            <p class="card-text">@description</p>
+                            <div class="mb-3">
+                                <span class="badge bg-secondary">Budget: $@job.Budget</span>
+                                <span class="badge bg-info text-dark">General</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <a href="/Job/Details/@job.Id" class="btn btn-sm btn-outline-info">View</a>
+                                <div>
+                                    <a href="/Job/Edit/@job.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                                    <a href="/Job/Delete/@job.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

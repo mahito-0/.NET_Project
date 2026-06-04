@@ -1,0 +1,54 @@
+@model BLL.DTOs.ReviewDTO
+@{
+    ViewData["Title"] = "Leave a Review";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0">Leave a Review</h3>
+                </div>
+                <div class="card-body">
+                    <p>Rate <b>@ViewBag.WorkerName</b> for their work on <b>@ViewBag.JobTitle</b>.</p>
+                    <hr />
+
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="JobId" />
+                        <input type="hidden" asp-for="ReviewerId" />
+                        <input type="hidden" asp-for="RevieweeId" />
+
+                        <div class="mb-3">
+                            <label asp-for="Rating" class="form-label fw-bold">Rating (1 to 5 Stars)</label>
+                            <select asp-for="Rating" class="form-select">
+                                <option value="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option>
+                                <option value="4">⭐⭐⭐⭐ (4 - Good)</option>
+                                <option value="3">⭐⭐⭐ (3 - Average)</option>
+                                <option value="2">⭐⭐ (2 - Poor)</option>
+                                <option value="1">⭐ (1 - Terrible)</option>
+                            </select>
+                            <span asp-validation-for="Rating" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Comment" class="form-label fw-bold">Comments (Optional)</label>
+                            <textarea asp-for="Comment" class="form-control" rows="4" placeholder="How was your experience working with them?"></textarea>
+                            <span asp-validation-for="Comment" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Submit Review</button>
+                            <a asp-controller="User" asp-action="Dashboard" class="btn btn-outline-secondary">Skip for now</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

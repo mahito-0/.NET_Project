@@ -1,0 +1,337 @@
+@model BLL.DTOs.UserDTO
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div>
+    <h2>User Dashboard</h2>
+    <p>Logged in as: <b>@ViewBag.Username</b> (@(ViewBag.UserType ?? "User"))</p>
+    <hr />
+
+    @* ADMIN SECTION *@
+    @if (string.Equals(ViewBag.UserType?.ToString().Trim(), "Admin", StringComparison.OrdinalIgnoreCase) && ViewBag.Analytics != null)
+    {
+        var stats = (BLL.DTOs.AdminAnalyticsDTO)ViewBag.Analytics;
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-white bg-primary mb-3 shadow-sm" style="border-radius: 12px; border: none; background: linear-gradient(135deg, #007bff, #0056b3);">
+                    <div class="card-body">
+                        <h6 class="card-title text-uppercase text-white-50">Total Jobs</h6>
+                        <h2 class="card-text mb-0 fw-bold">@stats.TotalJobs</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-success mb-3 shadow-sm" style="border-radius: 12px; border: none; background: linear-gradient(135deg, #28a745, #1e7e34);">
+                    <div class="card-body">
+                        <h6 class="card-title text-uppercase text-white-50">Total Workers</h6>
+                        <h2 class="card-text mb-0 fw-bold">@stats.TotalWorkers</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-warning mb-3 shadow-sm" style="border-radius: 12px; border: none; background: linear-gradient(135deg, #ffc107, #d39e00);">
+                    <div class="card-body">
+                        <h6 class="card-title text-uppercase text-white-50">Total Clients</h6>
+                        <h2 class="card-text mb-0 fw-bold">@stats.TotalClients</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-info mb-3 shadow-sm" style="border-radius: 12px; border: none; background: linear-gradient(135deg, #17a2b8, #117a8b);">
+                    <div class="card-body">
+                        <h6 class="card-title text-uppercase text-white-50">Worker Earnings</h6>
+                        <h2 class="card-text mb-0 fw-bold">$@stats.TotalEarnings.ToString("N2")</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-white bg-secondary mb-3 shadow-sm" style="border-radius: 12px; border: none; background: linear-gradient(135deg, #6c757d, #495057);">
+                    <div class="card-body">
+                        <h6 class="card-title text-uppercase text-white-50">Active Jobs</h6>
+                        <h2 class="card-text mb-0 fw-bold">@stats.TotalActiveJobs</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-dark mb-3 shadow-sm" style="border-radius: 12px; border: none; background: linear-gradient(135deg, #343a40, #212529);">
+                    <div class="card-body">
+                        <h6 class="card-title text-uppercase text-white-50">Completed Jobs</h6>
+                        <h2 class="card-text mb-0 fw-bold">@stats.TotalCompletedJobs</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-danger mb-3 shadow-sm" style="border-radius: 12px; border: none; background: linear-gradient(135deg, #dc3545, #a71e2a);">
+                    <div class="card-body">
+                        <h6 class="card-title text-uppercase text-white-50">Pending Apps</h6>
+                        <h2 class="card-text mb-0 fw-bold">@stats.TotalPendingApplications</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-primary mb-3 shadow-sm" style="border-radius: 12px; border: none; background: linear-gradient(135deg, #007bff, #0056b3);">
+                    <div class="card-body">
+                        <h6 class="card-title text-uppercase text-white-50">Accepted Apps</h6>
+                        <h2 class="card-text mb-0 fw-bold">@stats.TotalAcceptedApplications</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+                    <div class="card-header bg-transparent border-0 fw-bold pt-3 pb-0">Earnings Overview</div>
+                    <div class="card-body">
+                        <canvas id="earningsChart" style="min-height: 250px;"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+                    <div class="card-header bg-transparent border-0 fw-bold pt-3 pb-0">User Roles</div>
+                    <div class="card-body d-flex align-items-center justify-content-center">
+                        <canvas id="usersChart" style="max-height: 250px;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        @section Scripts {
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                const usersLabels = @Html.Raw(Json.Serialize(stats.UsersByRole?.Keys.ToList() ?? new System.Collections.Generic.List<string>()));
+                const usersData = @Html.Raw(Json.Serialize(stats.UsersByRole?.Values.ToList() ?? new System.Collections.Generic.List<int>()));
+
+                const earningsLabels = @Html.Raw(Json.Serialize(stats.EarningsByDay?.Keys.ToList() ?? new System.Collections.Generic.List<string>()));
+                const earningsData = @Html.Raw(Json.Serialize(stats.EarningsByDay?.Values.ToList() ?? new System.Collections.Generic.List<decimal>()));
+
+                // Make earnings cumulative for better trend visualization
+                let cumulativeEarnings = [];
+                let sum = 0;
+                earningsData.forEach(value => {
+                    sum += value;
+                    cumulativeEarnings.push(sum);
+                });
+
+                    // Earnings Chart (Bar)
+                    var ctxEarnings = document.getElementById('earningsChart').getContext('2d');
+                    new Chart(ctxEarnings, {
+                        type: 'bar',
+                        data: {
+                            labels: earningsLabels,
+                            datasets: [{
+                                label: 'Cumulative Earnings ($)',
+                                data: cumulativeEarnings,
+                                backgroundColor: 'rgba(23, 162, 184, 0.8)',
+                                hoverBackgroundColor: 'rgba(23, 162, 184, 1)',
+                                borderRadius: 4,
+                            }]
+                        },
+                        options: { 
+                            responsive: true, 
+                            maintainAspectRatio: false,
+                            animation: {
+                                duration: 1500,
+                                easing: 'easeOutQuart'
+                            },
+                            plugins: { 
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            return 'Cumulative Earnings: $' + context.parsed.y.toFixed(2);
+                                        }
+                                    }
+                                }
+                            },
+                            scales: { 
+                                y: { 
+                                    beginAtZero: true, 
+                                    grid: { borderDash: [2, 4] },
+                                    ticks: {
+                                        callback: function(value) {
+                                            return '$' + value.toFixed(0);
+                                        }
+                                    }
+                                }, 
+                                x: { 
+                                    grid: { display: false },
+                                    ticks: {
+                                        maxRotation: 45,
+                                        minRotation: 0
+                                    }
+                                } 
+                            }
+                        }
+                    });
+
+                    // Users Chart (Doughnut)
+                    var ctxUsers = document.getElementById('usersChart').getContext('2d');
+                    new Chart(ctxUsers, {
+                        type: 'doughnut',
+                        data: {
+                            labels: usersLabels,
+                            datasets: [{
+                                data: usersData,
+                                backgroundColor: [
+                                    'rgba(40, 167, 69, 0.8)',  // success (worker)
+                                    'rgba(255, 193, 7, 0.8)', // warning (client)
+                                    'rgba(0, 123, 255, 0.8)'  // primary (admin)
+                                ],
+                                hoverBackgroundColor: [
+                                    'rgba(40, 167, 69, 1)',
+                                    'rgba(255, 193, 7, 1)',
+                                    'rgba(0, 123, 255, 1)'
+                                ],
+                                hoverOffset: 10,
+                                borderWidth: 0
+                            }]
+                        },
+                        options: { 
+                            responsive: true, 
+                            maintainAspectRatio: false, 
+                            cutout: '70%',
+                            animation: {
+                                animateRotate: true,
+                                animateScale: true,
+                                duration: 1500,
+                                easing: 'easeOutQuart'
+                            },
+                            plugins: {
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            var label = context.label || '';
+                                            if (label) {
+                                                label += ': ';
+                                            }
+                                            label += context.parsed + ' (' + Math.round((context.parsed / context.dataset.data.reduce((a, b) => a + b, 0)) * 100) + '%)';
+                                            return label;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+
+                });
+            </script>
+        }
+    }
+
+    @* CLIENT SECTION *@
+    @if (string.Equals(ViewBag.UserType?.ToString().Trim(), "Client", StringComparison.OrdinalIgnoreCase))
+    {
+        <div class="card mb-4">
+            <div class="card-header">Client Actions</div>
+            <div class="card-body">
+                <p>Jobs Posted: @(ViewBag.MyPostedJobs ?? 0)</p>
+                <a asp-controller="Job" asp-action="Create" class="btn btn-primary mb-4">Post New Job</a>
+                
+                <h5>Applications Received</h5>
+                @{
+                    var apps = ViewBag.ClientApplications as IEnumerable<BLL.DTOs.ApplicationDTO>;
+                }
+                @if (apps != null && apps.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered mt-2">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Job Title</th>
+                                    <th>Worker Name</th>
+                                    <th>Bid Amount</th>
+                                    <th>Date Applied</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var app in apps)
+                                {
+                                    <tr>
+                                        <td>@app.JobTitle</td>
+                                        <td><a asp-controller="User" asp-action="WorkerProfile" asp-route-id="@app.WorkerId">@app.WorkerName</a></td>
+                                        <td>$@app.BidAmount</td>
+                                        <td>@app.AppliedAt.ToString("MMM dd, yyyy")</td>
+                                        <td>
+                                            @if (app.Status == 1 || (app.Status == 0 && app.JobStatus == 2)) { <span class="badge bg-success">Completed</span> }
+                                            else if (app.Status == 0) { <span class="badge bg-warning text-dark">Pending</span> }
+                                            else { <span class="badge bg-danger">Rejected</span> }
+                                        </td>
+                                        <td>
+                                            @if (app.JobStatus == 0 || app.JobStatus == 1)
+                                            {
+                                                <a asp-controller="Payment" asp-action="Checkout" asp-route-applicationId="@app.Id" class="btn btn-sm btn-success">Complete & Pay</a>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mt-2">No applications received yet.</p>
+                }
+            </div>
+        </div>
+    }
+
+    @* WORKER SECTION *@
+    @if (string.Equals(ViewBag.UserType?.ToString().Trim(), "Worker", StringComparison.OrdinalIgnoreCase))
+    {
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card text-white bg-success shadow-sm" style="border-radius: 12px; border: none; background: linear-gradient(135deg, #28a745, #1e7e34);">
+                    <div class="card-body">
+                        <h6 class="card-title text-uppercase text-white-50">Total Earnings</h6>
+                        <h2 class="card-text mb-0 fw-bold">$@(((decimal)(ViewBag.WorkerEarnings ?? 0m)).ToString("N2"))</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0" style="border-radius: 12px; height: 100%;">
+                    <div class="card-header bg-transparent border-0 fw-bold pt-3 pb-0">Worker Actions</div>
+                    <div class="card-body">
+                        <p class="mb-3">Applications Sent: <strong>@(ViewBag.MyApplications ?? 0)</strong></p>
+                        <div class="d-flex gap-2">
+                            <a asp-controller="Job" asp-action="Index" class="btn btn-primary">Find Jobs</a>
+                            <a asp-controller="User" asp-action="MyApplications" class="btn btn-outline-primary">View My Applications</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Account Details</div>
+                <div class="card-body">
+                    <p>Name: @Model.UserName</p>
+                    <p>Email: @Model.Email</p>
+                    <a asp-action="Profile" class="btn btn-sm btn-secondary">View Full Profile</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Settings</div>
+                <div class="card-body">
+                    <a asp-action="UpdatePassword" class="btn btn-sm btn-warning">Change Password</a>
+                    <a asp-action="Logout" class="btn btn-sm btn-danger">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

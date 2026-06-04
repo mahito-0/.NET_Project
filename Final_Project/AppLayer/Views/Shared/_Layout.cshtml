@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Job Portal</title>
+    <link rel="stylesheet" href="~/lib/dist/css/bootstrap.min.css" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="">
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+    <header>
+        <nav class="navbar navbar-expand-md bg-body-tertiary border-bottom mb-4 shadow-sm">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Home">ShobKaaj</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Job" asp-action="Index">Jobs</a></li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        @if (HttpContextAccessor.HttpContext?.Session.GetString("Username") != null)
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="User" asp-action="Dashboard">Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Notification" asp-action="Index">Notifications</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="User" asp-action="Logout">Logout</a></li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="User" asp-action="Login">Login</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="User" asp-action="Register">Register</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container bg-body p-4 border rounded shadow-sm">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+    <footer class="text-center mt-5 p-4 border-top text-muted">
+        <p>&copy; 2026 ShobKaaj Project</p>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

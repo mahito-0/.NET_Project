@@ -1,0 +1,112 @@
+@model BLL.DTOs.WorkerProfileDTO
+@{
+    ViewData["Title"] = Model.UserName + "'s Profile";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>@Model.UserName's Profile</h2>
+        <a asp-action="Dashboard" class="btn btn-sm btn-secondary">Back to Dashboard</a>
+    </div>
+    <hr />
+
+    <div class="row">
+        <!-- Main Details Card -->
+        <div class="col-md-8 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header">
+                    Worker Details
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <p><b>Username:</b> @Model.UserName</p>
+                            <p><b>Category:</b> @Model.CategoryName</p>
+                            <p><b>Experience:</b> @Model.Experience</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><b>Hourly Rate:</b> $@Model.HourlyRate?.ToString("N2")</p>
+                            <p><b>Total Earnings:</b> <span class="text-success">$@Model.TotalEarnings.ToString("N2")</span></p>
+                            <p>
+                                <b>Rating:</b>
+                                <span class="text-warning">
+                                    @for (int i = 0; i < Math.Round(Model.AverageRating); i++) { <text>★</text> }
+                                    @for (int i = (int)Math.Round(Model.AverageRating); i < 5; i++) { <text>☆</text> }
+                                </span>
+                                (@Model.AverageRating.ToString("N1") / @Model.ReviewCount Reviews)
+                            </p>
+                        </div>
+                    </div>
+                    
+                    @if (!string.IsNullOrEmpty(Model.Bio))
+                    {
+                        <hr />
+                        <h5>About Me</h5>
+                        <p>@Model.Bio</p>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.Skills))
+                    {
+                        <hr />
+                        <h5>Skills & Expertise</h5>
+                        <div class="mt-2">
+                            @foreach (var skill in Model.Skills.Split(','))
+                            {
+                                <span class="badge bg-info text-dark me-1 mb-1 p-2">@skill.Trim()</span>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Card -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header">
+                    Contact Information
+                </div>
+                <div class="card-body">
+                    <p><b>Email:</b> @Model.Email</p>
+                    <p><b>Phone:</b> @Model.PhoneNumber</p>
+                    <p><b>Address:</b> @Model.Address</p>
+                    <p><b>City:</b> @Model.City</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client Reviews Section -->
+    <div class="mt-2">
+        <h4>Client Reviews</h4>
+        <hr />
+        @{
+            var reviews = ViewBag.Reviews as IEnumerable<BLL.DTOs.ReviewDTO>;
+        }
+        @if (reviews != null && reviews.Any())
+        {
+            <div class="row">
+                @foreach (var review in reviews)
+                {
+                    <div class="col-md-6 mb-3">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <h5 class="card-title text-warning">
+                                    @for (int i = 0; i < review.Rating; i++) { <text>★</text> }
+                                    @for (int i = review.Rating; i < 5; i++) { <text>☆</text> }
+                                </h5>
+                                <h6 class="card-subtitle mb-2 text-muted">Job: @review.JobTitle</h6>
+                                <p class="card-text">"@review.Comment"</p>
+                                <small class="text-muted">- @review.ReviewerName on @review.CreatedAt.ToString("MMM dd, yyyy")</small>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">No reviews yet.</p>
+        }
+    </div>
+</div>

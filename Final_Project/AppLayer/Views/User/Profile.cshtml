@@ -1,0 +1,73 @@
+@model BLL.DTOs.UserDTO
+@{
+    ViewData["Title"] = "User Profile";
+}
+
+<div class="container">
+    <h2>User Profile</h2>
+    <hr />
+    
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span>Account Details</span>
+            <div>
+                <a asp-action="EditProfile" class="btn btn-sm btn-primary">Edit Profile</a>
+                <a asp-action="Dashboard" class="btn btn-sm btn-secondary">Back to Dashboard</a>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><b>Username:</b> @Model.UserName</p>
+                    <p><b>Email:</b> @Model.Email</p>
+                    <p><b>Phone:</b> @Model.PhoneNumber</p>
+                </div>
+                <div class="col-md-6">
+                    <p><b>Address:</b> @Model.Address</p>
+                    <p><b>City:</b> @Model.City</p>
+                    <p><b>Account Status:</b> <span class="text-success">Active</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (ViewBag.Role == "Worker")
+    {
+        <div class="mt-4">
+            <h4>Client Reviews</h4>
+            <hr />
+            @if (ViewBag.Reviews != null && ((IEnumerable<BLL.DTOs.ReviewDTO>)ViewBag.Reviews).Any())
+            {
+                <div class="row">
+                    @foreach (var review in (IEnumerable<BLL.DTOs.ReviewDTO>)ViewBag.Reviews)
+                    {
+                        <div class="col-md-6 mb-3">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title text-warning">
+                                        @for (int i = 0; i < review.Rating; i++) { <text>★</text> }
+                                        @for (int i = review.Rating; i < 5; i++) { <text>☆</text> }
+                                    </h5>
+                                    <h6 class="card-subtitle mb-2 text-muted">Job: @review.JobTitle</h6>
+                                    <p class="card-text">"@review.Comment"</p>
+                                    <small class="text-muted">- @review.ReviewerName on @review.CreatedAt.ToString("MMM dd, yyyy")</small>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No reviews yet.</p>
+            }
+        </div>
+    }
+</div>

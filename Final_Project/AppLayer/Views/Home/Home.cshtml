@@ -1,0 +1,78 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Home - ShobKaaj";
+}
+
+<div class="p-5 mb-4 bg-body-tertiary rounded-3 text-center border">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">One App One Platform</h1>
+        <h2 class="display-5 fw-bold">For All Your Needs</h2>
+        <p class="col-md-8 fs-4 mx-auto">ShobKaaj is the premier marketplace for local talent. Whether you need a developer, a designer, or a virtual assistant, we have you covered.</p>
+        <div class="mt-4">
+            <a href="@Url.Action("Index", "Job")" class="btn btn-primary btn-lg px-4 me-md-2">Browse Jobs</a>
+            <a href="@Url.Action("Register", "User")" class="btn btn-outline-secondary btn-lg px-4">Get Started</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 py-5 row-cols-1 row-cols-lg-3">
+    <div class="feature col">
+        <div class="feature-icon d-inline-flex align-items-center justify-content-center bg-primary bg-gradient text-white fs-2 mb-3 rounded-3 p-2">
+            🚀
+        </div>
+        <h2>Fast Hiring</h2>
+        <p>Post a job and receive proposals within minutes. Our platform connects you with active workers ready to start immediately.</p>
+    </div>
+    <div class="feature col">
+        <div class="feature-icon d-inline-flex align-items-center justify-content-center bg-primary bg-gradient text-white fs-2 mb-3 rounded-3 p-2">
+            🛡️
+        </div>
+        <h2>Secure Payments</h2>
+        <p>Your payments are protected. We use secure gateways and escrow systems to ensure workers are paid only when work is completed.</p>
+    </div>
+    <div class="feature col">
+        <div class="feature-icon d-inline-flex align-items-center justify-content-center bg-primary bg-gradient text-white fs-2 mb-3 rounded-3 p-2">
+            📈
+        </div>
+        <h2>Quality Work</h2>
+        <p>Check ratings and reviews of workers before hiring. Our community ensures high standards and reliable delivery.</p>
+    </div>
+</div>
+
+<hr />
+
+<div class="py-5 text-center">
+    <h2 class="pb-2">Popular Categories</h2>
+    <div class="row g-4 py-5 row-cols-1 row-cols-lg-4">
+        <div class="col"><div class="p-3 border bg-body-tertiary">Web Development</div></div>
+        <div class="col"><div class="p-3 border bg-body-tertiary">Graphic Design</div></div>
+        <div class="col"><div class="p-3 border bg-body-tertiary">Digital Marketing</div></div>
+        <div class="col"><div class="p-3 border bg-body-tertiary">Content Writing</div></div>
+    </div>
+</div>
+
+<hr />
+
+<div class="py-5">
+    <h2 class="text-center mb-4">What Our Users Say</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <blockquote class="blockquote border-start ps-3">
+                <p>"ShobKaaj helped me find a great developer for my startup. Highly recommended!"</p>
+                <footer class="blockquote-footer">Sabbir Ahmed, <cite title="Source Title">Client</cite></footer>
+            </blockquote>
+        </div>
+        <div class="col-md-4">
+            <blockquote class="blockquote border-start ps-3">
+                <p>"I've been working as a freelancer here for 6 months. The payout is always on time."</p>
+                <footer class="blockquote-footer">Rina Akter, <cite title="Source Title">Worker</cite></footer>
+            </blockquote>
+        </div>
+        <div class="col-md-4">
+            <blockquote class="blockquote border-start ps-3">
+                <p>"The best platform for local jobs in Bangladesh. Very easy to use."</p>
+                <footer class="blockquote-footer">Tanvir Hossain, <cite title="Source Title">Client</cite></footer>
+            </blockquote>
+        </div>
+    </div>
+</div>

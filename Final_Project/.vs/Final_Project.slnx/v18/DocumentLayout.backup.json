@@ -1,0 +1,249 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A0B3B6C2-3339-9CB5-77E7-F31BED4D1906}|AppLayer\\AppLayer.csproj|c:\\users\\mahmu\\documents\\github\\.net_project\\final_project\\applayer\\filters\\sessionauthfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A0B3B6C2-3339-9CB5-77E7-F31BED4D1906}|AppLayer\\AppLayer.csproj|solutionrelative:applayer\\filters\\sessionauthfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A0B3B6C2-3339-9CB5-77E7-F31BED4D1906}|AppLayer\\AppLayer.csproj|c:\\users\\mahmu\\documents\\github\\.net_project\\final_project\\applayer\\controllers\\paymentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A0B3B6C2-3339-9CB5-77E7-F31BED4D1906}|AppLayer\\AppLayer.csproj|solutionrelative:applayer\\controllers\\paymentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A0B3B6C2-3339-9CB5-77E7-F31BED4D1906}|AppLayer\\AppLayer.csproj|c:\\users\\mahmu\\documents\\github\\.net_project\\final_project\\applayer\\controllers\\notificationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A0B3B6C2-3339-9CB5-77E7-F31BED4D1906}|AppLayer\\AppLayer.csproj|solutionrelative:applayer\\controllers\\notificationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A0B3B6C2-3339-9CB5-77E7-F31BED4D1906}|AppLayer\\AppLayer.csproj|c:\\users\\mahmu\\documents\\github\\.net_project\\final_project\\applayer\\controllers\\jobcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A0B3B6C2-3339-9CB5-77E7-F31BED4D1906}|AppLayer\\AppLayer.csproj|solutionrelative:applayer\\controllers\\jobcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A0B3B6C2-3339-9CB5-77E7-F31BED4D1906}|AppLayer\\AppLayer.csproj|c:\\users\\mahmu\\documents\\github\\.net_project\\final_project\\applayer\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A0B3B6C2-3339-9CB5-77E7-F31BED4D1906}|AppLayer\\AppLayer.csproj|solutionrelative:applayer\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5875EBB1-01BE-2D17-3613-D0BAD09CBB40}|BLL\\BLL.csproj|c:\\users\\mahmu\\documents\\github\\.net_project\\final_project\\bll\\services\\reviewservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5875EBB1-01BE-2D17-3613-D0BAD09CBB40}|BLL\\BLL.csproj|solutionrelative:bll\\services\\reviewservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5875EBB1-01BE-2D17-3613-D0BAD09CBB40}|BLL\\BLL.csproj|c:\\users\\mahmu\\documents\\github\\.net_project\\final_project\\bll\\dtos\\applicationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5875EBB1-01BE-2D17-3613-D0BAD09CBB40}|BLL\\BLL.csproj|solutionrelative:bll\\dtos\\applicationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A0B3B6C2-3339-9CB5-77E7-F31BED4D1906}|AppLayer\\AppLayer.csproj|c:\\users\\mahmu\\documents\\github\\.net_project\\final_project\\applayer\\views\\notification\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A0B3B6C2-3339-9CB5-77E7-F31BED4D1906}|AppLayer\\AppLayer.csproj|solutionrelative:applayer\\views\\notification\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5875EBB1-01BE-2D17-3613-D0BAD09CBB40}|BLL\\BLL.csproj|c:\\users\\mahmu\\documents\\github\\.net_project\\final_project\\bll\\services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5875EBB1-01BE-2D17-3613-D0BAD09CBB40}|BLL\\BLL.csproj|solutionrelative:bll\\services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5875EBB1-01BE-2D17-3613-D0BAD09CBB40}|BLL\\BLL.csproj|c:\\users\\mahmu\\documents\\github\\.net_project\\final_project\\bll\\services\\paymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5875EBB1-01BE-2D17-3613-D0BAD09CBB40}|BLL\\BLL.csproj|solutionrelative:bll\\services\\paymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5875EBB1-01BE-2D17-3613-D0BAD09CBB40}|BLL\\BLL.csproj|c:\\users\\mahmu\\documents\\github\\.net_project\\final_project\\bll\\services\\jobservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5875EBB1-01BE-2D17-3613-D0BAD09CBB40}|BLL\\BLL.csproj|solutionrelative:bll\\services\\jobservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12357D34-2A02-1ECD-BC6C-D84ADDC1A72E}|DAL\\DAL.csproj|c:\\users\\mahmu\\documents\\github\\.net_project\\final_project\\dal\\interfaces\\icategoryrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12357D34-2A02-1ECD-BC6C-D84ADDC1A72E}|DAL\\DAL.csproj|solutionrelative:dal\\interfaces\\icategoryrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12357D34-2A02-1ECD-BC6C-D84ADDC1A72E}|DAL\\DAL.csproj|c:\\users\\mahmu\\documents\\github\\.net_project\\final_project\\dal\\repository\\applicationrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12357D34-2A02-1ECD-BC6C-D84ADDC1A72E}|DAL\\DAL.csproj|solutionrelative:dal\\repository\\applicationrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12357D34-2A02-1ECD-BC6C-D84ADDC1A72E}|DAL\\DAL.csproj|c:\\users\\mahmu\\documents\\github\\.net_project\\final_project\\dal\\interfaces\\iapplicationrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12357D34-2A02-1ECD-BC6C-D84ADDC1A72E}|DAL\\DAL.csproj|solutionrelative:dal\\interfaces\\iapplicationrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SessionAuthFilter.cs",
+              "DocumentMoniker": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\AppLayer\\Filters\\SessionAuthFilter.cs",
+              "RelativeDocumentMoniker": "AppLayer\\Filters\\SessionAuthFilter.cs",
+              "ToolTip": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\AppLayer\\Filters\\SessionAuthFilter.cs",
+              "RelativeToolTip": "AppLayer\\Filters\\SessionAuthFilter.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T06:48:57.806Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PaymentController.cs",
+              "DocumentMoniker": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\AppLayer\\Controllers\\PaymentController.cs",
+              "RelativeDocumentMoniker": "AppLayer\\Controllers\\PaymentController.cs",
+              "ToolTip": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\AppLayer\\Controllers\\PaymentController.cs",
+              "RelativeToolTip": "AppLayer\\Controllers\\PaymentController.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAYwDUAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T06:48:43.462Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ReviewService.cs",
+              "DocumentMoniker": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\BLL\\Services\\ReviewService.cs",
+              "RelativeDocumentMoniker": "BLL\\Services\\ReviewService.cs",
+              "ToolTip": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\BLL\\Services\\ReviewService.cs",
+              "RelativeToolTip": "BLL\\Services\\ReviewService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T06:44:47.268Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\AppLayer\\Program.cs",
+              "RelativeDocumentMoniker": "AppLayer\\Program.cs",
+              "ToolTip": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\AppLayer\\Program.cs",
+              "RelativeToolTip": "AppLayer\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEUAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T06:43:11.926Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ApplicationDTO.cs",
+              "DocumentMoniker": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\BLL\\DTOs\\ApplicationDTO.cs",
+              "RelativeDocumentMoniker": "BLL\\DTOs\\ApplicationDTO.cs",
+              "ToolTip": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\BLL\\DTOs\\ApplicationDTO.cs",
+              "RelativeToolTip": "BLL\\DTOs\\ApplicationDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T06:20:40.644Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "JobController.cs",
+              "DocumentMoniker": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\AppLayer\\Controllers\\JobController.cs",
+              "RelativeDocumentMoniker": "AppLayer\\Controllers\\JobController.cs",
+              "ToolTip": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\AppLayer\\Controllers\\JobController.cs",
+              "RelativeToolTip": "AppLayer\\Controllers\\JobController.cs",
+              "ViewState": "AgIAAG4AAAAAAAAAAAAswHsAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T06:13:21.443Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\AppLayer\\Views\\Notification\\Index.cshtml",
+              "RelativeDocumentMoniker": "AppLayer\\Views\\Notification\\Index.cshtml",
+              "ToolTip": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\AppLayer\\Views\\Notification\\Index.cshtml",
+              "RelativeToolTip": "AppLayer\\Views\\Notification\\Index.cshtml",
+              "ViewState": "AgIAAAUAAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-18T23:06:44.459Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "NotificationController.cs",
+              "DocumentMoniker": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\AppLayer\\Controllers\\NotificationController.cs",
+              "RelativeDocumentMoniker": "AppLayer\\Controllers\\NotificationController.cs",
+              "ToolTip": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\AppLayer\\Controllers\\NotificationController.cs",
+              "RelativeToolTip": "AppLayer\\Controllers\\NotificationController.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T23:06:14.944Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "NotificationService.cs",
+              "DocumentMoniker": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\BLL\\Services\\NotificationService.cs",
+              "RelativeDocumentMoniker": "BLL\\Services\\NotificationService.cs",
+              "ToolTip": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\BLL\\Services\\NotificationService.cs",
+              "RelativeToolTip": "BLL\\Services\\NotificationService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T23:06:05.183Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "PaymentService.cs",
+              "DocumentMoniker": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\BLL\\Services\\PaymentService.cs",
+              "RelativeDocumentMoniker": "BLL\\Services\\PaymentService.cs",
+              "ToolTip": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\BLL\\Services\\PaymentService.cs",
+              "RelativeToolTip": "BLL\\Services\\PaymentService.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T23:01:29.566Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "JobService.cs",
+              "DocumentMoniker": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\BLL\\Services\\JobService.cs",
+              "RelativeDocumentMoniker": "BLL\\Services\\JobService.cs",
+              "ToolTip": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\BLL\\Services\\JobService.cs",
+              "RelativeToolTip": "BLL\\Services\\JobService.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T23:01:22.799Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ICategoryRepo.cs",
+              "DocumentMoniker": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\DAL\\Interfaces\\ICategoryRepo.cs",
+              "RelativeDocumentMoniker": "DAL\\Interfaces\\ICategoryRepo.cs",
+              "ToolTip": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\DAL\\Interfaces\\ICategoryRepo.cs",
+              "RelativeToolTip": "DAL\\Interfaces\\ICategoryRepo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T22:56:04.647Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ApplicationRepo.cs",
+              "DocumentMoniker": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\DAL\\Repository\\ApplicationRepo.cs",
+              "RelativeDocumentMoniker": "DAL\\Repository\\ApplicationRepo.cs",
+              "ToolTip": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\DAL\\Repository\\ApplicationRepo.cs",
+              "RelativeToolTip": "DAL\\Repository\\ApplicationRepo.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAIwDcAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T22:56:54.839Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "IApplicationRepo.cs",
+              "DocumentMoniker": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\DAL\\Interfaces\\IApplicationRepo.cs",
+              "RelativeDocumentMoniker": "DAL\\Interfaces\\IApplicationRepo.cs",
+              "ToolTip": "C:\\Users\\mahmu\\Documents\\GitHub\\.NET_Project\\Final_Project\\DAL\\Interfaces\\IApplicationRepo.cs",
+              "RelativeToolTip": "DAL\\Interfaces\\IApplicationRepo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T22:56:05.144Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+@model IEnumerable<BLL.DTOs.NotificationDTO>
+
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+<div class="container py-4">
+    <div class="row mb-4 align-items-center">
+        <div class="col">
+            <h2 class="mb-0">Your Notifications</h2>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            @if (Model != null && Model.Any())
+            {
+                <div class="list-group shadow-sm">
+                    @foreach (var notif in Model)
+                    {
+                        var readClass = notif.IsRead ? "bg-body" : "bg-body-secondary border-start border-primary border-4";
+                        
+                        <div class="list-group-item list-group-item-action p-3 @readClass" id="notif-@notif.Id">
+                            <div class="d-flex w-100 justify-content-between align-items-center mb-1">
+                                <h6 class="mb-0 fw-bold">@notif.Message</h6>
+                                <small class="text-muted">@notif.CreatedAt.ToString("MMM dd, yyyy h:mm tt")</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <div>
+                                    @if (!string.IsNullOrEmpty(notif.Link))
+                                    {
+                                        <a href="@notif.Link" class="btn btn-sm btn-outline-primary">View Details</a>
+                                    }
+                                </div>
+                                @if (!notif.IsRead)
+                                {
+                                    <button class="btn btn-sm btn-link text-decoration-none" onclick="markAsRead(@notif.Id)">
+                                        <i class="bi bi-check2-all"></i> Mark as Read
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-bell-slash text-muted" style="font-size: 3rem;"></i>
+                    <h4 class="mt-3 text-muted">No notifications yet</h4>
+                    <p class="text-muted">When you have updates, they will appear here.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function markAsRead(id) {
+            $.post('/Notification/MarkAsRead', { id: id }, function (data) {
+                if (data.success) {
+                    var element = $('#notif-' + id);
+                    element.removeClass('bg-body-secondary border-start border-primary border-4').addClass('bg-body');
+                    element.find('button').fadeOut();
+                }
+            });
+        }
+    </script>
+}
